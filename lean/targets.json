@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261229-165330-0204-MonochromaticPathsInDigraphsOfBoundedStabilityNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907",
+      "source": {
+        "revision": "d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+        "path": "README.md",
+        "sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
+        "authors": [
+          "Nicolas Bousquet",
+          "William Lochet",
+          "Stéphan Thomassé"
+        ],
+        "locator": "Open Problem Garden 60028, Conjecture as restricted by the parenthesis on bounded stability in the discussion",
+        "prior_credit": "Nicolas Bousquet, William Lochet and Stéphan Thomassé explain the bounded stability extension just after the proof of Theorem 6. Reversing the arcs aligns their domination convention with the direction used in the Garden. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$ and nonnegative integer $a$ there is a bound $n$ such that in every finite digraph with stability number at most $a$ and arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path.",
+          "title": "Monochromatic paths in digraphs of bounded stability number",
+          "value": "This result extends the tournament bound to graphs with nonadjacent vertices, provided the size of a stable set stays bounded."
+        },
+        "zh": {
+          "statement": "给定正整数 $k$ 和非负整数 $a$，存在一个上界 $n$，使得在任意稳定数至多为 $a$ 且用 $k$ 种颜色给弧着色的有限有向图中，都能选出至多 $n$ 个稳定集，让每个顶点都可以沿一条单色有向路径到达这些稳定集的并集。",
+          "title": "稳定数有界的有向图中的单色路径",
+          "value": "这个结果把竞赛图的情形推广到允许存在不相邻顶点的有向图，只要稳定集的大小有统一上界。"
+        }
+      }
+    }
+  }
 }
