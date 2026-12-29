@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero vertices an empty family suffices. A singleton graph requires at least one set.",
+      "clause": "bound",
+      "conclusion": "The bound depends only on those two parameters for all qualifying graphs.",
+      "definitions": "The bound counts stable sets, independent of the number of vertices.",
+      "dependencies": "Natural numbers represent nonnegative counts of sets, so no negative bound is needed.",
+      "hypotheses": "The number of colours is positive and no graph has yet been selected.",
+      "nonvacuity": "A one-vertex digraph with one colour forces a positive bound.",
+      "quantifiers": "The palette and stability limit are fixed before the bound and the graph.",
+      "scope_and_credit": "The Garden conjecture places the bound before the graph and colouring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty type admits the empty family of vertex sets as a padded witness.",
+      "clause": "digraph",
+      "conclusion": "The witness must work for every directed adjacency relation on the type.",
+      "definitions": "Digraph uses an ordered adjacency relation, allowing opposite arcs.",
+      "dependencies": "Mathlib Digraph.Basic provides the relation on ordered pairs of vertices.",
+      "hypotheses": "Fintype supplies finiteness. A loop adds no reachability to a different vertex.",
+      "nonvacuity": "The graph consisting of a single directed edge has a nonempty arc relation.",
+      "quantifiers": "Every finite vertex type is admitted, with the graph universally quantified.",
+      "scope_and_credit": "The finite convention is explained in the cited encoding and the tournament paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-colour palette every actual arc receives its unique label.",
+      "clause": "colors",
+      "conclusion": "The witness can use different colour labels for paths from different starts.",
+      "definitions": "Fin k represents the available labels on ordered pairs of vertices.",
+      "dependencies": "The graph predicate and Fin k restrict edge traversal to a fixed label.",
+      "hypotheses": "Only adjacencies are used. A positive palette lets the colouring extend to nonarcs.",
+      "nonvacuity": "Two opposite arcs may be assigned different labels in a two-colour graph.",
+      "quantifiers": "The colouring is chosen after the bound and may vary with the graph.",
+      "scope_and_credit": "The encoding agrees with the arc convention on the Garden page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Padding with empty stable sets preserves every reachable endpoint.",
+      "clause": "sets",
+      "conclusion": "The family covers the endpoints, with no requirement of disjointness.",
+      "definitions": "The family indexed by Fin n represents a union of at most n sets.",
+      "dependencies": "StableVertices is applied to every member of the family in ReachesUnion.",
+      "hypotheses": "Each member must satisfy the stability predicate for the same graph.",
+      "nonvacuity": "A graph with no edges can use the entire vertex set as one stable member.",
+      "quantifiers": "A single family of sets is chosen before the universal starting vertex.",
+      "scope_and_credit": "The Garden counts stable sets rather than the cardinality of their union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton sets satisfy all ordered-pair conditions vacuously.",
+      "clause": "stable",
+      "conclusion": "An arc either way between two different members prevents their joint inclusion.",
+      "definitions": "A stable member contains no arc with two different endpoints in that member.",
+      "dependencies": "The local predicate uses only Digraph.Adj and the membership tests.",
+      "hypotheses": "The distinctness condition excludes self-loops from the test.",
+      "nonvacuity": "Two vertices with just a forward arc cannot form a stable pair.",
+      "quantifiers": "Both orders of every distinct pair in a member of the family are tested.",
+      "scope_and_credit": "The predicate agrees with the credited IsStable definition at lines 41 to 44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex must belong to the union because it cannot leave.",
+      "clause": "source",
+      "conclusion": "Every vertex reaches the union by membership or a monochromatic walk.",
+      "definitions": "The first disjunct represents a path of length zero at a selected vertex.",
+      "dependencies": "Membership in a member of the family is equivalent to membership in its union.",
+      "hypotheses": "A vertex outside the union must satisfy the second disjunct.",
+      "nonvacuity": "In a two-vertex graph with one forward arc the sink alone suffices.",
+      "quantifiers": "Every vertex is considered after the stable family has been fixed.",
+      "scope_and_credit": "The Garden requires reachability from every vertex, including the selected ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty member cannot serve as the destination of a nonempty walk.",
+      "clause": "endpoint",
+      "conclusion": "The walk ends at the selected vertex, with the direction from start to endpoint.",
+      "definitions": "The endpoint belongs to a selected set and therefore to their union.",
+      "dependencies": "The membership witness is passed directly to the transitive closure condition.",
+      "hypotheses": "The nonempty walk branch requires a colour in the declared palette.",
+      "nonvacuity": "Two isolated vertices can use themselves as endpoints in one stable set.",
+      "quantifiers": "The index, endpoint and colour may be chosen separately for each start.",
+      "scope_and_credit": "The Garden asks for some endpoint in the union for each starting vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-step path is a single generating pair. The zero-step case is separate.",
+      "clause": "path",
+      "conclusion": "The walk goes from the original vertex to the selected endpoint.",
+      "definitions": "TransGen represents a nonempty walk; deleting repeated segments gives a path.",
+      "dependencies": "Relation.TransGen preserves the same generating relation throughout the walk.",
+      "hypotheses": "Every step must be an actual arc and have the fixed colour.",
+      "nonvacuity": "A directed chain of two identically coloured arcs witnesses the closure.",
+      "quantifiers": "A single colour is fixed before invoking transitive closure for one start.",
+      "scope_and_credit": "The path convention is supported by the credited encoding at lines 19 to 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At stability limit zero only the empty graph qualifies, since a singleton is stable.",
+      "clause": "stability",
+      "conclusion": "The same reachability conclusion is required for every qualifying graph.",
+      "definitions": "The stability number is the maximum cardinality of an independent vertex set.",
+      "dependencies": "Nat.card on a finite subset is its ordinary cardinality, including zero for the empty set.",
+      "hypotheses": "The finite graph must satisfy the cardinality restriction on every stable set.",
+      "nonvacuity": "Every nonempty tournament has stability number one, by its arc between each pair.",
+      "quantifiers": "For each palette size and stability limit a uniform bound is chosen.",
+      "scope_and_credit": "The parenthesis on the Garden page and the final paragraph after Theorem 6 give this restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "133fa57a1458e2711405aaf521e7f8599d9f15d17cfd89c3d9a4cf368bc115ea",
+  "repository": "lean4human/L4H-20261229-165330-0204-MonochromaticPathsInDigraphsOfBoundedStabilityNumber",
+  "reviewer_operation": "site-review-0vXlg8041F4YgQiDBDZKjcrAGgt3IuArrb_XdEVe_hw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The discussion explicitly restricts stability. The bound may depend on the palette and stability limit, unlike the first point. The cited proof paper gives the complete case in Theorem 6 and states the bounded extension after it. Reversing each relation turns domination into paths toward the selected vertices and leaves stable sets unchanged. The exact finite formulation is an independent formalization task. https://www.openproblemgarden.org/op/monochromatoc_reachability_in_arc_colored_digraphs https://arxiv.org/pdf/1703.08123v1#page=3",
+  "source_digest": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
+  "target_id": "proposition"
+}

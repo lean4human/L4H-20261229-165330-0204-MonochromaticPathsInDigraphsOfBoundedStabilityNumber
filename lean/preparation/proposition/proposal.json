@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $ k $, there exists an integer $ f(k) $",
+      "id": "bound",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∀ a : ℕ, ∃ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ D $ is a digraph",
+      "id": "digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arcs are colored with $ k $ colors",
+      "id": "colors",
+      "lean_fragment": "(D : Digraph V) (color : V → V → Fin k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "union of $ f(k) $ stables sets",
+      "id": "sets",
+      "lean_fragment": "∃ I : Fin n → Set V, (∀ i, StableVertices D (I i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "stables sets",
+      "id": "stable",
+      "lean_fragment": "∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ D.Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex has a monochromatic path",
+      "id": "source",
+      "lean_fragment": "∀ x : V, (∃ i, x ∈ I i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to some vertex in $ S $",
+      "id": "endpoint",
+      "lean_fragment": "∃ i, ∃ y ∈ I i, ∃ c : Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "monochromatic path",
+      "id": "path",
+      "lean_fragment": "Relation.TransGen (fun u v => D.Adj u v ∧ color u v = c) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the stabilty number of $ D $ is bounded",
+      "id": "stability",
+      "lean_fragment": "∀ S : Set V, StableVertices D S → Nat.card S ≤ a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+  "reading": {
+    "en": {
+      "contribution": "This result extends the tournament bound to graphs with nonadjacent vertices, provided the size of a stable set stays bounded.",
+      "credit": "Nicolas Bousquet, William Lochet and Stéphan Thomassé explain the bounded stability extension just after the proof of Theorem 6. Reversing the arcs aligns their domination convention with the direction used in the Garden. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments.",
+      "motivation": "What can be guaranteed when every stable set has a prescribed size bound?",
+      "statement": "For every positive integer $k$ and nonnegative integer $a$ there is a bound $n$ such that in every finite digraph with stability number at most $a$ and arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path.",
+      "title": "Monochromatic paths in digraphs of bounded stability number"
+    },
+    "zh": {
+      "contribution": "这个结果把竞赛图的情形推广到允许存在不相邻顶点的有向图，只要稳定集的大小有统一上界。",
+      "credit": "Nicolas Bousquet、William Lochet 和 Stéphan Thomassé 在定理六的证明之后说明了稳定数有界时的推广。将每条弧反向，就能把论文的支配方向和原帖的路径方向对应起来。稳定集定义和路径约定沿用 Open Math Agents 的 @Mapika 的写法。竞赛图特例由 Paul Erdős 提出。",
+      "motivation": "如果每个稳定集的大小都有统一上界，能否控制需要选取的稳定集个数？",
+      "statement": "给定正整数 $k$ 和非负整数 $a$，存在一个上界 $n$，使得在任意稳定数至多为 $a$ 且用 $k$ 种颜色给弧着色的有限有向图中，都能选出至多 $n$ 个稳定集，让每个顶点都可以沿一条单色有向路径到达这些稳定集的并集。",
+      "title": "稳定数有界的有向图中的单色路径"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-165330-0204-MonochromaticPathsInDigraphsOfBoundedStabilityNumber",
+  "review_scope": {
+    "boundary_cases": "The empty graph is allowed. A vertex already in a chosen set uses a zero-length path. Opposite arcs may carry different colors. Empty stable sets allow padding. A stability bound of zero allows only the empty graph.",
+    "correspondence": {
+      "conclusion": "From each vertex there is a path in one color ending in the union of the chosen stable sets.",
+      "correspondence": "The first disjunct covers membership in the union. Otherwise the endpoint and one color are chosen after the start. TransGen gives a nonempty directed walk using only that color. Removing repeated segments gives a path with the same endpoints. Positive palette size permits extending an arc coloring to nonarcs.",
+      "definitions": "StableVertices tests both orders of each distinct pair. ReachesUnion chooses a family of stable sets before quantifying over starting vertices. Only values of the color function on arcs matter.",
+      "hypotheses": "The digraph is finite, with at most one arc per ordered pair. Opposite arcs may coexist. A stable set has no arc between distinct members. Loops are immaterial. Empty sets and unused colors are allowed. A vertex in the union may take a path of length zero. The endpoint and color may depend on the starting vertex. The stability number is the largest size of a stable set. The bound may depend on both the palette size and the stability limit.",
+      "reviewer": "site-review-0vXlg8041F4YgQiDBDZKjcrAGgt3IuArrb_XdEVe_hw",
+      "scope": "The stability bound comes before the number of sets. Reverse every arc and take the reflexive transitive closure separately in each color to get the quasi-orders of Conjecture 3. This preserves every reversed arc, so the stability number cannot increase. A stable set in the closure stays stable in the original digraph. Outward domination in the closure means a monochromatic path toward the chosen set in the original direction. The extension is in the paragraph after the proof of Theorem 6.",
+      "source_statement": "For every positive integer $k$ and nonnegative integer $a$ there is a bound $n$ such that in every finite digraph with stability number at most $a$ and arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path."
+    },
+    "dependencies": "Mathlib Digraph, Fin, Set, Fintype and Relation.TransGen. StableVertices and ReachesUnion are defined in this file. Nat.card counts the members of the finite subtype determined by a set.",
+    "domains": "Finite digraphs, positive palette size, arc colors chosen independently. Fix a nonnegative upper bound on the size of every stable set.",
+    "nonvacuity": "A tournament on two vertices with one colored arc has stability number one. Only the head of that arc is reachable from both vertices. The direction of the path matters.",
+    "preparer": "site-publication-d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+    "reviewer": "site-review-0vXlg8041F4YgQiDBDZKjcrAGgt3IuArrb_XdEVe_hw",
+    "source_sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
+    "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolas Bousquet",
+      "William Lochet",
+      "Stéphan Thomassé"
+    ],
+    "locator": "Open Problem Garden 60028, Conjecture as restricted by the parenthesis on bounded stability in the discussion",
+    "path": "README.md",
+    "prior_credit": "Nicolas Bousquet, William Lochet and Stéphan Thomassé explain the bounded stability extension just after the proof of Theorem 6. Reversing the arcs aligns their domination convention with the direction used in the Garden. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments.",
+    "revision": "d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+    "sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5"
+  },
+  "source_digest": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
+  "sources": {
+    "README.md": {
+      "sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef StableVertices {V : Type} (D : Digraph V) (S : Set V) : Prop :=\n  ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ D.Adj x y\n\ndef ReachesUnion {V : Type} (D : Digraph V) {k : ℕ}\n    (color : V → V → Fin k) (n : ℕ) : Prop :=\n  ∃ I : Fin n → Set V, (∀ i, StableVertices D (I i)) ∧\n    ∀ x : V, (∃ i, x ∈ I i) ∨\n      ∃ i, ∃ y ∈ I i, ∃ c : Fin k,\n        Relation.TransGen (fun u v => D.Adj u v ∧ color u v = c) x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∀ a : ℕ, ∃ n : ℕ, ∀ (V : Type) [Fintype V]\n    (D : Digraph V) (color : V → V → Fin k),\n    (∀ S : Set V, StableVertices D S → Nat.card S ≤ a) →\n      ReachesUnion D color n\n",
+    "state": "preparing",
+    "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907"
+  },
+  "target_id": "proposition"
+}
