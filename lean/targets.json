@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907",
-      "source": {
-        "revision": "d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
-        "path": "README.md",
-        "sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
-        "authors": [
-          "Nicolas Bousquet",
-          "William Lochet",
-          "Stéphan Thomassé"
-        ],
-        "locator": "Open Problem Garden 60028, Conjecture as restricted by the parenthesis on bounded stability in the discussion",
-        "prior_credit": "Nicolas Bousquet, William Lochet and Stéphan Thomassé explain the bounded stability extension just after the proof of Theorem 6. Reversing the arcs aligns their domination convention with the direction used in the Garden. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $k$ and nonnegative integer $a$ there is a bound $n$ such that in every finite digraph with stability number at most $a$ and arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path.",
@@ -37,7 +23,45 @@
           "title": "稳定数有界的有向图中的单色路径",
           "value": "这个结果把竞赛图的情形推广到允许存在不相邻顶点的有向图，只要稳定集的大小有统一上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty graph is allowed. A vertex already in a chosen set uses a zero-length path. Opposite arcs may carry different colors. Empty stable sets allow padding. A stability bound of zero allows only the empty graph.",
+        "correspondence": {
+          "conclusion": "From each vertex there is a path in one color ending in the union of the chosen stable sets.",
+          "correspondence": "The first disjunct covers membership in the union. Otherwise the endpoint and one color are chosen after the start. TransGen gives a nonempty directed walk using only that color. Removing repeated segments gives a path with the same endpoints. Positive palette size permits extending an arc coloring to nonarcs.",
+          "definitions": "StableVertices tests both orders of each distinct pair. ReachesUnion chooses a family of stable sets before quantifying over starting vertices. Only values of the color function on arcs matter.",
+          "hypotheses": "The digraph is finite, with at most one arc per ordered pair. Opposite arcs may coexist. A stable set has no arc between distinct members. Loops are immaterial. Empty sets and unused colors are allowed. A vertex in the union may take a path of length zero. The endpoint and color may depend on the starting vertex. The stability number is the largest size of a stable set. The bound may depend on both the palette size and the stability limit.",
+          "reviewer": "site-review-0vXlg8041F4YgQiDBDZKjcrAGgt3IuArrb_XdEVe_hw",
+          "scope": "The stability bound comes before the number of sets. Reverse every arc and take the reflexive transitive closure separately in each color to get the quasi-orders of Conjecture 3. This preserves every reversed arc, so the stability number cannot increase. A stable set in the closure stays stable in the original digraph. Outward domination in the closure means a monochromatic path toward the chosen set in the original direction. The extension is in the paragraph after the proof of Theorem 6.",
+          "source_statement": "For every positive integer $k$ and nonnegative integer $a$ there is a bound $n$ such that in every finite digraph with stability number at most $a$ and arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path."
+        },
+        "dependencies": "Mathlib Digraph, Fin, Set, Fintype and Relation.TransGen. StableVertices and ReachesUnion are defined in this file. Nat.card counts the members of the finite subtype determined by a set.",
+        "domains": "Finite digraphs, positive palette size, arc colors chosen independently. Fix a nonnegative upper bound on the size of every stable set.",
+        "evidence": {
+          "audit_sha256": "71df5addb207efbfed3a7d130e3580a6c4a1beb8244f278bc35ebb84ff8bcea1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "133fa57a1458e2711405aaf521e7f8599d9f15d17cfd89c3d9a4cf368bc115ea"
+        },
+        "nonvacuity": "A tournament on two vertices with one colored arc has stability number one. Only the head of that arc is reachable from both vertices. The direction of the path matters.",
+        "preparer": "site-publication-d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+        "reviewer": "site-review-0vXlg8041F4YgQiDBDZKjcrAGgt3IuArrb_XdEVe_hw",
+        "source_sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5",
+        "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907"
+      },
+      "source": {
+        "authors": [
+          "Nicolas Bousquet",
+          "William Lochet",
+          "Stéphan Thomassé"
+        ],
+        "locator": "Open Problem Garden 60028, Conjecture as restricted by the parenthesis on bounded stability in the discussion",
+        "path": "README.md",
+        "prior_credit": "Nicolas Bousquet, William Lochet and Stéphan Thomassé explain the bounded stability extension just after the proof of Theorem 6. Reversing the arcs aligns their domination convention with the direction used in the Garden. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments.",
+        "revision": "d835025ae4687e8d69c9c989d9fe7d7180bea8c5",
+        "sha256": "3502cf027cfe84ce3d37087f1698a455ec9d9a1e9957cd050add5130312ecaa5"
+      },
+      "state": "ready",
+      "target_digest": "855ab77cf870b44204e687ec0a89f02f899fdeb0af77a675fc37f7ce64978907"
     }
   }
 }
